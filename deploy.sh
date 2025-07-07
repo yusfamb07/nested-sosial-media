@@ -11,7 +11,7 @@ docker image rm social_media_monitoring
 docker build -t social_media_monitoring .
 
 # Run the Docker container in the background
-docker run -d -p 4443:3000 --restart always --name social_media_monitoring social_media_monitoring
+docker run -d -p 9017:4173 --restart always --name social_media_monitoring social_media_monitoring
 
 # Ensure the script executes successfully
 if [ $? -eq 0 ]; then
