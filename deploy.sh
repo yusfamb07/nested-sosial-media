@@ -1,16 +1,21 @@
 #!/bin/bash
 
+# === Configuration ===
 APP_NAME="social_media_monitoring"
 IMAGE_NAME="social_media_monitoring"
-PORT_HOST=9017
-PORT_CONTAINER=4173
+HOST_PORT=9017
+CONTAINER_PORT=3000
 
+# === Stop & Remove old container ===
 echo "🛑 Stopping and removing existing container (if any)..."
-docker rm -f $APP_NAME 2>/dev/null || true
+docker stop $APP_NAME 2>/dev/null || true
+docker rm $APP_NAME 2>/dev/null || true
 
-echo "🧹 Removing existing image (if any)..."
+# === Remove old image ===
+echo "🧹 Removing existing Docker image (if any)..."
 docker image rm $IMAGE_NAME 2>/dev/null || true
 
+# === Build Docker image ===
 echo "🐳 Building Docker image..."
 docker build -t $IMAGE_NAME .
 
@@ -19,11 +24,17 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-echo "🚀 Running Docker container..."
-docker run -d -p $PORT_HOST:$PORT_CONTAINER --restart always --name $APP_NAME $IMAGE_NAME
+# === Run Docker container ===
+echo "🚀 Starting Docker container on port $HOST_PORT → $CONTAINER_PORT..."
+docker run -d \
+  -p $HOST_PORT:$CONTAINER_PORT \
+  --restart always \
+  --name $APP_NAME \
+  $IMAGE_NAME
 
+# === Final Status ===
 if [ $? -eq 0 ]; then
-  echo "✅ Deployment successful! App is running at http://localhost:$PORT_HOST"
+  echo "✅ App deployed successfully at http://localhost:$HOST_PORT"
 else
-  echo "❌ Something went wrong during container run."
+  echo "❌ Deployment failed during 'docker run'."
 fi
