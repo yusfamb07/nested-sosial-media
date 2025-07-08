@@ -8,6 +8,7 @@ import { AnalyticsTab } from "../tabs/analytics-tab";
 import { NetworkMapTab } from "../tabs/network-map-tab";
 import { PhotoGalleryTab } from "../tabs/photo-gallery-tab";
 import { ProfileTab } from "../tabs/profile-tab";
+import { SummaryTab } from "../tabs/summary-tab";
 import { BarChart3, Camera, FileText, Network, User } from "lucide-react";
 
 interface SelectedProfile {
@@ -35,7 +36,8 @@ export function ProfileContentPanel({
     { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "network", label: "Network Map", icon: Network },
     { id: "photos", label: "Photo Gallery", icon: Camera },
-    { id: "profile", label: "Profile", icon: User },
+    { id: "profile", label: "Social Media", icon: User },
+    { id: "summary", label: "Summary", icon: User },
   ];
 
   return (
@@ -92,6 +94,7 @@ export function ProfileContentPanel({
         {activeTab === "network" && <NetworkMapTab profile={profile} />}
         {activeTab === "photos" && <PhotoGalleryTab profile={profile} />}
         {activeTab === "profile" && <ProfileTab profile={profile} />}
+        {activeTab === "summary" && <SummaryTab profile={profile} />}
       </div>
     </div>
   );

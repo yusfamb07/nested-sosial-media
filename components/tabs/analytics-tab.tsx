@@ -642,15 +642,16 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
     <div className="p-6 space-y-6">
       {/* Time Range Selector */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">
-          Enhanced Analytics Dashboard
-        </h3>
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight">Analytics</h2>
+          <p className="text-muted-foreground">Enhanced Analytics Dashboard</p>
+        </div>
         <div className="flex items-center space-x-3">
           <Select value={timeRange} onValueChange={setTimeRange}>
-            <SelectTrigger className="w-32 bg-slate-700 border-slate-600 text-white">
+            <SelectTrigger className="w-32 bg-accent dark:bg-slate-700 text-white border-slate-600 ">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-slate-700 border-slate-600">
+            <SelectContent className="bg-accent dark:bg-slate-700 text-white border-slate-600">
               <SelectItem value="24h">Last 24h</SelectItem>
               <SelectItem value="7d">Last 7 days</SelectItem>
               <SelectItem value="30d">Last 30 days</SelectItem>
@@ -669,7 +670,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         {/* Top Persons */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-white flex items-center">
+            <CardTitle className="flex items-center">
               <Users className="h-5 w-5 mr-2 text-blue-400" />
               Top Persons
             </CardTitle>
@@ -678,7 +679,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {topEntities.persons.slice(0, 5).map((person, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 text-sm font-medium">
+                  <span className="text-slate-600 dark:text-slate-300  text-sm font-medium">
                     {person.name}
                   </span>
                   <span className="text-blue-400 text-sm">
@@ -690,7 +691,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                     <Badge
                       key={tagIndex}
                       variant="secondary"
-                      className="bg-slate-700 text-slate-300 text-xs"
+                      className="bg-accent dark:bg-slate-700 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {tag}
                     </Badge>
@@ -704,7 +705,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         {/* Top Locations */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-white flex items-center">
+            <CardTitle className=" flex items-center">
               <MapPin className="h-5 w-5 mr-2 text-green-400" />
               Top Locations
             </CardTitle>
@@ -713,7 +714,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {topEntities.locations.slice(0, 5).map((location, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 text-sm font-medium">
+                  <span className="text-slate-600 dark:text-slate-300  text-sm font-medium">
                     {location.name}
                   </span>
                   <span className="text-green-400 text-sm">
@@ -725,7 +726,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                     <Badge
                       key={tagIndex}
                       variant="secondary"
-                      className="bg-slate-700 text-slate-300 text-xs"
+                      className="bg-accent dark:bg-slate-700 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {tag}
                     </Badge>
@@ -739,7 +740,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         {/* Top Events */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-white flex items-center">
+            <CardTitle className=" flex items-center">
               <Calendar className="h-5 w-5 mr-2 text-purple-400" />
               Top Events
             </CardTitle>
@@ -748,7 +749,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {topEntities.events.slice(0, 5).map((event, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 text-sm font-medium">
+                  <span className="text-slate-600 dark:text-slate-300  text-sm font-medium">
                     {event.name}
                   </span>
                   <span className="text-purple-400 text-sm">
@@ -760,7 +761,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                     <Badge
                       key={tagIndex}
                       variant="secondary"
-                      className="bg-slate-700 text-slate-300 text-xs"
+                      className="bg-accent dark:bg-slate-700 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {tag}
                     </Badge>
@@ -776,7 +777,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         {/* Top Organizations */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-white flex items-center">
+            <CardTitle className=" flex items-center">
               <Building className="h-5 w-5 mr-2 text-orange-400" />
               Top Organizations
             </CardTitle>
@@ -785,7 +786,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {topEntities.organizations.slice(0, 5).map((org, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 text-sm font-medium">
+                  <span className="text-slate-600 dark:text-slate-300  text-sm font-medium">
                     {org.name}
                   </span>
                   <span className="text-orange-400 text-sm">
@@ -797,7 +798,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                     <Badge
                       key={tagIndex}
                       variant="secondary"
-                      className="bg-slate-700 text-slate-300 text-xs"
+                      className="bg-accent dark:bg-slate-700 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {tag}
                     </Badge>
@@ -811,7 +812,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         {/* Top Facilities */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-white flex items-center">
+            <CardTitle className=" flex items-center">
               <Wrench className="h-5 w-5 mr-2 text-red-400" />
               Top Facilities
             </CardTitle>
@@ -820,7 +821,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {topEntities.facilities.slice(0, 5).map((facility, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-300 text-sm font-medium">
+                  <span className="text-slate-600 dark:text-slate-300  text-sm font-medium">
                     {facility.name}
                   </span>
                   <span className="text-red-400 text-sm">
@@ -832,7 +833,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                     <Badge
                       key={tagIndex}
                       variant="secondary"
-                      className="bg-slate-700 text-slate-300 text-xs"
+                      className="bg-accent dark:bg-slate-700 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {tag}
                     </Badge>
@@ -848,7 +849,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Emotion Analysis</CardTitle>
+            <CardTitle className="">Emotion Analysis</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -864,7 +865,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Hate Speech Detection</CardTitle>
+            <CardTitle className="">Hate Speech Detection</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -879,7 +880,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Top Keywords</CardTitle>
+            <CardTitle className="">Top Keywords</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -898,7 +899,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Top Authors</CardTitle>
+            <CardTitle className="">Top Authors</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -914,7 +915,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Top Influencers</CardTitle>
+            <CardTitle className="">Top Influencers</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -933,19 +934,17 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Language Distribution</CardTitle>
+            <CardTitle className="">Language Distribution</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               {languageData.map((lang, index) => (
                 <div key={index} className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-slate-300 text-sm">
+                    <span className="text-slate-600 dark:text-slate-300  text-sm">
                       {lang.language}
                     </span>
-                    <span className="text-white font-semibold">
-                      {lang.value}%
-                    </span>
+                    <span className=" font-semibold">{lang.value}%</span>
                   </div>
                   <Progress value={lang.value} className="h-2" />
                 </div>
@@ -956,26 +955,26 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Media Share Sources</CardTitle>
+            <CardTitle className="">Media Share Sources</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {mediaShare.map((media, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between p-3 bg-slate-700 rounded-lg"
+                  className="flex items-center justify-between p-3 bg-accent dark:bg-slate-700 rounded-lg"
                 >
                   <div>
-                    <p className="text-white font-medium">{media.source}</p>
+                    <p className=" font-medium">{media.source}</p>
                     <Badge
                       variant="secondary"
-                      className="bg-slate-600 text-slate-300 text-xs"
+                      className="bg-slate-600 text-slate-600 dark:text-slate-300  text-xs"
                     >
                       {media.type}
                     </Badge>
                   </div>
                   <div className="text-right">
-                    <p className="text-white font-semibold">{media.shares}</p>
+                    <p className=" font-semibold">{media.shares}</p>
                     <p className="text-slate-400 text-xs">shares</p>
                   </div>
                 </div>
@@ -989,7 +988,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Sentiment Over Time</CardTitle>
+            <CardTitle className="">Sentiment Over Time</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -1005,7 +1004,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-white">Posts by Category</CardTitle>
+            <CardTitle className="">Posts by Category</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -1023,13 +1022,13 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       {/* Manual Notes */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-white">Manual Analysis Notes</CardTitle>
+          <CardTitle className="">Manual Analysis Notes</CardTitle>
         </CardHeader>
         <CardContent>
           <Textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="bg-slate-700 border-slate-600 text-white min-h-32"
+            className="bg-accent dark:bg-slate-700 border-slate-600  min-h-32"
             placeholder="Add your detailed analysis notes here..."
           />
           <Button className="mt-3 bg-blue-600 hover:bg-blue-700">
@@ -1042,7 +1041,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-white">Analysis Files</CardTitle>
+            <CardTitle className="">Analysis Files</CardTitle>
             <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
               <Upload className="h-4 w-4 mr-2" />
               Upload File
@@ -1054,14 +1053,12 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
             {uploadedFiles.map((file, index) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-3 bg-slate-700 rounded-lg"
+                className="flex items-center justify-between p-3 bg-accent dark:bg-slate-700 rounded-lg"
               >
                 <div className="flex items-center space-x-3">
                   <FileText className="h-5 w-5 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">
-                      {file.name}
-                    </p>
+                    <p className=" text-sm font-medium">{file.name}</p>
                     <p className="text-slate-400 text-xs">
                       {file.type} • {file.date}
                     </p>
@@ -1070,7 +1067,7 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-slate-400 hover:text-white"
+                  className="text-slate-400 hover:"
                 >
                   <Download className="h-4 w-4" />
                 </Button>

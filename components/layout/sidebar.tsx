@@ -465,12 +465,12 @@ export function Sidebar({
       {/* Logo */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-            <BarChart3 className="h-5 w-5 text-white" />
-          </div>
+          <img src="/logo-smm.png" alt="" className="w-12 h-12" />
           {!collapsed && (
             <div>
-              <h2 className="text-foreground font-semibold">Social Monitor</h2>
+              <h2 className="text-foreground font-semibold">
+                Social Media Monitoring
+              </h2>
               <p className="text-muted-foreground text-sm">
                 Analytics Platform
               </p>
@@ -1078,11 +1078,9 @@ export function Sidebar({
       {/* User Profile */}
       <div className="p-4 border-t border-border">
         <div className="flex items-center space-x-3">
-          <Avatar className="h-8 w-8">
-            <AvatarFallback className="bg-purple-600 text-white">
-              AD
-            </AvatarFallback>
-          </Avatar>
+          <div className="rounded-full border border-white cursor-pointer  bg-gradient-to-r from-purple-500 to-pink-500 p-1 w-fit">
+            <h3 className="text-white p-1">AD</h3>
+          </div>
           {!collapsed && (
             <div className="flex-1">
               <p className="text-foreground text-sm font-medium">Admin User</p>

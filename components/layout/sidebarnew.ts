@@ -469,7 +469,9 @@ export function Sidebar({
           </div>
           {!collapsed && (
             <div>
-              <h2 className="text-foreground font-semibold">Social Monitor</h2>
+              <h2 className="text-foreground font-semibold">
+                Social Media Monitoring
+              </h2>
               <p className="text-muted-foreground text-sm">
                 Analytics Platform
               </p>
