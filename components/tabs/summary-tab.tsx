@@ -186,8 +186,8 @@ export function SummaryTab({ profile }: SummaryTabProps) {
     <div className="p-6 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">Profile Summary</h3>
-        <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+        <h3 className="text-lg font-semibold ">Profile Summary</h3>
+        <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
           <ExternalLink className="h-4 w-4 mr-2" />
           Export Summary
         </Button>
@@ -199,7 +199,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
           {/* Personal Information */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center">
+              <CardTitle className=" flex items-center">
                 <User className="h-5 w-5 mr-2 text-blue-400" />
                 Personal Information
               </CardTitle>
@@ -210,13 +210,11 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                   <AvatarImage
                     src={personalInfo.avatar || "/placeholder.svg"}
                   />
-                  <AvatarFallback className="bg-blue-600 text-white text-2xl">
+                  <AvatarFallback className="bg-blue-600  text-2xl">
                     JP
                   </AvatarFallback>
                 </Avatar>
-                <h4 className="text-xl font-bold text-white">
-                  {personalInfo.fullName}
-                </h4>
+                <h4 className="text-xl font-bold ">{personalInfo.fullName}</h4>
                 <p className="text-slate-400">{personalInfo.displayName}</p>
               </div>
 
@@ -224,7 +222,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                 <div className="flex items-center space-x-3">
                   <Calendar className="h-4 w-4 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">Age</p>
+                    <p className=" text-sm font-medium">Age</p>
                     <p className="text-slate-400 text-sm">
                       {personalInfo.age} years old
                     </p>
@@ -234,7 +232,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                 <div className="flex items-center space-x-3">
                   <MapPin className="h-4 w-4 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">Location</p>
+                    <p className=" text-sm font-medium">Location</p>
                     <p className="text-slate-400 text-sm">
                       {personalInfo.location}
                     </p>
@@ -244,7 +242,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                 <div className="flex items-center space-x-3">
                   <Mail className="h-4 w-4 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">Email</p>
+                    <p className=" text-sm font-medium">Email</p>
                     <p className="text-slate-400 text-sm">
                       {personalInfo.email}
                     </p>
@@ -254,7 +252,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                 <div className="flex items-center space-x-3">
                   <Phone className="h-4 w-4 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">Phone</p>
+                    <p className=" text-sm font-medium">Phone</p>
                     <p className="text-slate-400 text-sm">
                       {personalInfo.phone}
                     </p>
@@ -264,7 +262,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                 <div className="flex items-center space-x-3">
                   <Globe className="h-4 w-4 text-slate-400" />
                   <div>
-                    <p className="text-white text-sm font-medium">Website</p>
+                    <p className=" text-sm font-medium">Website</p>
                     <a
                       href="#"
                       className="text-blue-400 text-sm hover:underline"
@@ -280,7 +278,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
           {/* Professional Information */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center">
+              <CardTitle className=" flex items-center">
                 <Briefcase className="h-5 w-5 mr-2 text-green-400" />
                 Professional Background
               </CardTitle>
@@ -289,9 +287,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               <div className="flex items-center space-x-3">
                 <Building className="h-4 w-4 text-slate-400" />
                 <div>
-                  <p className="text-white text-sm font-medium">
-                    Current Position
-                  </p>
+                  <p className=" text-sm font-medium">Current Position</p>
                   <p className="text-slate-400 text-sm">
                     {professionalInfo.currentPosition}
                   </p>
@@ -301,7 +297,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               <div className="flex items-center space-x-3">
                 <Building className="h-4 w-4 text-slate-400" />
                 <div>
-                  <p className="text-white text-sm font-medium">Organization</p>
+                  <p className=" text-sm font-medium">Organization</p>
                   <p className="text-slate-400 text-sm">
                     {professionalInfo.organization}
                   </p>
@@ -311,7 +307,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               <div className="flex items-center space-x-3">
                 <Activity className="h-4 w-4 text-slate-400" />
                 <div>
-                  <p className="text-white text-sm font-medium">Experience</p>
+                  <p className=" text-sm font-medium">Experience</p>
                   <p className="text-slate-400 text-sm">
                     {professionalInfo.experience}
                   </p>
@@ -321,16 +317,17 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               <Separator className="bg-slate-700" />
 
               <div>
-                <h5 className="text-white font-medium mb-3 flex items-center">
+                <h5 className=" font-medium mb-3 flex items-center">
                   <GraduationCap className="h-4 w-4 mr-2" />
                   Education
                 </h5>
                 <div className="space-y-3">
                   {professionalInfo.education.map((edu, index) => (
-                    <div key={index} className="bg-slate-900 rounded-lg p-3">
-                      <p className="text-white text-sm font-medium">
-                        {edu.degree}
-                      </p>
+                    <div
+                      key={index}
+                      className="bg-accent dark:bg-slate-700 rounded-lg p-3"
+                    >
+                      <p className=" text-sm font-medium">{edu.degree}</p>
                       <p className="text-slate-400 text-sm">
                         {edu.institution}
                       </p>
@@ -341,7 +338,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               </div>
 
               <div>
-                <h5 className="text-white font-medium mb-3">Certifications</h5>
+                <h5 className=" font-medium mb-3">Certifications</h5>
                 <div className="space-y-2">
                   {professionalInfo.certifications.map((cert, index) => (
                     <Badge
@@ -356,39 +353,6 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               </div>
             </CardContent>
           </Card>
-
-          {/* Key Achievements */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-white flex items-center">
-                <Award className="h-5 w-5 mr-2 text-yellow-400" />
-                Key Achievements
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {achievements.map((achievement, index) => {
-                const Icon = achievement.icon;
-                return (
-                  <div key={index} className="bg-slate-900 rounded-lg p-4">
-                    <div className="flex items-start space-x-3">
-                      <Icon className="h-5 w-5 text-yellow-400 mt-1" />
-                      <div className="flex-1">
-                        <h6 className="text-white font-medium text-sm">
-                          {achievement.title}
-                        </h6>
-                        <p className="text-slate-400 text-sm mb-1">
-                          {achievement.description}
-                        </p>
-                        <p className="text-slate-500 text-xs">
-                          {achievement.date}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </CardContent>
-          </Card>
         </div>
 
         {/* Right Column - Social Media & Analytics */}
@@ -396,7 +360,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
           {/* Social Media Overview */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center">
+              <CardTitle className=" flex items-center">
                 <Users className="h-5 w-5 mr-2 text-purple-400" />
                 Social Media Overview
               </CardTitle>
@@ -404,25 +368,25 @@ export function SummaryTab({ profile }: SummaryTabProps) {
             <CardContent>
               {/* Summary Stats */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-blue-400">
                     {socialMediaSummary.totalFollowers.toLocaleString()}
                   </p>
                   <p className="text-slate-400 text-sm">Total Followers</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-green-400">
                     {socialMediaSummary.totalPosts.toLocaleString()}
                   </p>
                   <p className="text-slate-400 text-sm">Total Posts</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-purple-400">
                     {socialMediaSummary.averageEngagement}%
                   </p>
                   <p className="text-slate-400 text-sm">Avg. Engagement</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-orange-400">
                     {socialMediaSummary.platforms.length}
                   </p>
@@ -433,16 +397,17 @@ export function SummaryTab({ profile }: SummaryTabProps) {
               {/* Platform Details */}
               <div className="space-y-4">
                 {socialMediaSummary.platforms.map((platform, index) => (
-                  <div key={index} className="bg-slate-900 rounded-lg p-4">
+                  <div
+                    key={index}
+                    className="bg-accent dark:bg-slate-700 rounded-lg p-4"
+                  >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center space-x-3">
                         <div
                           className="w-3 h-3 rounded-full"
                           style={{ backgroundColor: platform.color }}
                         ></div>
-                        <h4 className="text-white font-medium">
-                          {platform.platform}
-                        </h4>
+                        <h4 className=" font-medium">{platform.platform}</h4>
                         {platform.verified && (
                           <Verified className="h-4 w-4 text-blue-400 fill-current" />
                         )}
@@ -472,27 +437,25 @@ export function SummaryTab({ profile }: SummaryTabProps) {
 
                     <div className="grid grid-cols-4 gap-4 mb-3">
                       <div className="text-center">
-                        <p className="text-white font-semibold">
+                        <p className=" font-semibold">
                           {platform.followers.toLocaleString()}
                         </p>
                         <p className="text-slate-400 text-xs">Followers</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-white font-semibold">
+                        <p className=" font-semibold">
                           {platform.following.toLocaleString()}
                         </p>
                         <p className="text-slate-400 text-xs">Following</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-white font-semibold">
+                        <p className=" font-semibold">
                           {platform.posts.toLocaleString()}
                         </p>
                         <p className="text-slate-400 text-xs">Posts</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-white font-semibold">
-                          {platform.engagement}%
-                        </p>
+                        <p className=" font-semibold">{platform.engagement}%</p>
                         <p className="text-slate-400 text-xs">Engagement</p>
                       </div>
                     </div>
@@ -500,9 +463,7 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                     <div className="mb-2">
                       <div className="flex justify-between text-sm mb-1">
                         <span className="text-slate-400">Engagement Rate</span>
-                        <span className="text-white">
-                          {platform.engagement}%
-                        </span>
+                        <span className="">{platform.engagement}%</span>
                       </div>
                       <Progress
                         value={platform.engagement * 10}
@@ -523,32 +484,32 @@ export function SummaryTab({ profile }: SummaryTabProps) {
           {/* Activity Metrics */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-white flex items-center">
+              <CardTitle className=" flex items-center">
                 <TrendingUp className="h-5 w-5 mr-2 text-green-400" />
                 Weekly Activity Metrics
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-blue-400">
                     {activityMetrics.postsThisWeek}
                   </p>
                   <p className="text-slate-400 text-sm">Posts This Week</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-green-400">
                     {activityMetrics.engagementThisWeek.toLocaleString()}
                   </p>
                   <p className="text-slate-400 text-sm">Total Engagement</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-purple-400">
                     {(activityMetrics.reachThisWeek / 1000).toFixed(0)}K
                   </p>
                   <p className="text-slate-400 text-sm">Reach</p>
                 </div>
-                <div className="text-center p-4 bg-slate-900 rounded-lg">
+                <div className="text-center p-4 bg-accent dark:bg-slate-700 rounded-lg">
                   <p className="text-2xl font-bold text-orange-400">
                     {activityMetrics.mentionsThisWeek}
                   </p>
@@ -558,9 +519,9 @@ export function SummaryTab({ profile }: SummaryTabProps) {
 
               {/* Performance Scores */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-slate-900 rounded-lg p-4">
+                <div className="bg-accent dark:bg-slate-700 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-white font-medium">Sentiment Score</h5>
+                    <h5 className=" font-medium">Sentiment Score</h5>
                     <span className="text-green-400 font-bold">
                       {activityMetrics.sentimentScore}%
                     </span>
@@ -574,9 +535,9 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                   </p>
                 </div>
 
-                <div className="bg-slate-900 rounded-lg p-4">
+                <div className="bg-accent dark:bg-slate-700 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-white font-medium">Influence Score</h5>
+                    <h5 className=" font-medium">Influence Score</h5>
                     <span className="text-blue-400 font-bold">
                       {activityMetrics.influenceScore}%
                     </span>
@@ -590,9 +551,9 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                   </p>
                 </div>
 
-                <div className="bg-slate-900 rounded-lg p-4">
+                <div className="bg-accent dark:bg-slate-700 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-white font-medium">Activity Score</h5>
+                    <h5 className=" font-medium">Activity Score</h5>
                     <span className="text-purple-400 font-bold">
                       {activityMetrics.activityScore}%
                     </span>
@@ -605,45 +566,6 @@ export function SummaryTab({ profile }: SummaryTabProps) {
                     Posting frequency and consistency
                   </p>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Quick Actions */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-white">Quick Actions</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <Button
-                  variant="outline"
-                  className="border-slate-600 text-slate-300 bg-transparent"
-                >
-                  <Heart className="h-4 w-4 mr-2" />
-                  View Sentiment
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-slate-600 text-slate-300 bg-transparent"
-                >
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  View Mentions
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-slate-600 text-slate-300 bg-transparent"
-                >
-                  <Share className="h-4 w-4 mr-2" />
-                  Share Report
-                </Button>
-                <Button
-                  variant="outline"
-                  className="border-slate-600 text-slate-300 bg-transparent"
-                >
-                  <TrendingUp className="h-4 w-4 mr-2" />
-                  View Trends
-                </Button>
               </div>
             </CardContent>
           </Card>

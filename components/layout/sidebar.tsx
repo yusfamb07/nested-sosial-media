@@ -465,7 +465,7 @@ export function Sidebar({
       {/* Logo */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center space-x-3">
-          <img src="/logo-smm.png" alt="" className="w-12 h-12" />
+          <img src="/logo-smm.png" alt="" className="w-9 h-9" />
           {!collapsed && (
             <div>
               <h2 className="text-foreground font-semibold">
