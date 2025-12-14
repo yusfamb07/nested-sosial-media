@@ -106,7 +106,7 @@ const topEntities = {
 
 export function AnalyticsTab({ profile }: AnalyticTabProps) {
   const [notes, setNotes] = useState(
-    "Enhanced analysis shows comprehensive social media monitoring with detailed entity recognition and sentiment tracking."
+    "Enhanced analysis shows comprehensive Deep Profilling Analytics with detailed entity recognition and sentiment tracking."
   );
   const [uploadedFiles, setUploadedFiles] = useState([
     {
@@ -1018,64 +1018,6 @@ export function AnalyticsTab({ profile }: AnalyticTabProps) {
           </CardContent>
         </Card>
       </div>
-
-      {/* Manual Notes */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="">Manual Analysis Notes</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="bg-accent dark:bg-slate-700 border-slate-600  min-h-32"
-            placeholder="Add your detailed analysis notes here..."
-          />
-          <Button className="mt-3 bg-blue-600 hover:bg-blue-700">
-            Save Notes
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* File Upload */}
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="">Analysis Files</CardTitle>
-            <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
-              <Upload className="h-4 w-4 mr-2" />
-              Upload File
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {uploadedFiles.map((file, index) => (
-              <div
-                key={index}
-                className="flex items-center justify-between p-3 bg-accent dark:bg-slate-700 rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <FileText className="h-5 w-5 text-slate-400" />
-                  <div>
-                    <p className=" text-sm font-medium">{file.name}</p>
-                    <p className="text-slate-400 text-xs">
-                      {file.type} • {file.date}
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-slate-400 hover:"
-                >
-                  <Download className="h-4 w-4" />
-                </Button>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

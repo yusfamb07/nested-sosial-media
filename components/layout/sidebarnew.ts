@@ -91,7 +91,7 @@ export function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
 
-  // Case management state
+  // Categories state
   const [cases, setCases] = useState<CaseFolder[]>([
     {
       id: "1",
@@ -470,7 +470,7 @@ export function Sidebar({
           {!collapsed && (
             <div>
               <h2 className="text-foreground font-semibold">
-                Social Media Monitoring
+                Deep Profilling Analytics
               </h2>
               <p className="text-muted-foreground text-sm">
                 Analytics Platform
@@ -506,7 +506,7 @@ export function Sidebar({
             </Button>
           </Link>
 
-          {/* Case Management with nested structure */}
+          {/* Categories with nested structure */}
           <div className="space-y-1">
             <Button
               variant="ghost"
@@ -525,13 +525,13 @@ export function Sidebar({
                 />
               )}
               <FolderOpen className={`h-5 w-5 ${collapsed ? "" : "mr-3"}`} />
-              {!collapsed && "Case Management"}
+              {!collapsed && "Categories"}
             </Button>
 
-            {/* Nested Case Management Structure */}
+            {/* Nested Categories Structure */}
             {caseManagementExpanded && !collapsed && (
               <div className="ml-4 space-y-1 border-l border-border pl-4">
-                {/* Add New Case Button */}
+                {/* Add New Categories Button */}
                 <Dialog>
                   <DialogTrigger asChild>
                     <Button
@@ -540,13 +540,13 @@ export function Sidebar({
                       className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-accent"
                     >
                       <Plus className="h-4 w-4 mr-2" />
-                      New Case
+                      New Categories
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="bg-card border-border">
                     <DialogHeader>
                       <DialogTitle className="text-foreground">
-                        Add New Case
+                        Add New Categories
                       </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-4">

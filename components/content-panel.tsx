@@ -26,7 +26,7 @@ export function ContentPanel({
       <div className="flex-1 flex items-center justify-center bg-slate-900">
         <div className="text-center">
           <h3 className="text-xl font-semibold text-white mb-2">
-            Welcome to Social Media Monitoring
+            Welcome to Deep Profilling Analytics
           </h3>
           <p className="text-slate-400">
             Select a case, subcase, or profile from the sidebar to get started

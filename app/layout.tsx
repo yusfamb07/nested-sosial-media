@@ -8,8 +8,8 @@ import { AuthProvider } from "@/contexts/auth-context";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Social Media Monitoring - Analytics Platform",
-  description: "Comprehensive social media monitoring and analytics platform",
+  title: "Deep Profilling Analytics - Analytics Platform",
+  description: "Comprehensive Deep Profilling Analytics and analytics platform",
   generator: "v0.dev",
 };
 

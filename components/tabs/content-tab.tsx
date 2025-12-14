@@ -38,6 +38,12 @@ import {
   Users,
   TrendingUp,
   AlertTriangle,
+  Twitter,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Youtube,
+  Video,
 } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -417,17 +423,62 @@ export function ContentTab({ profile }: ContentTabProps) {
     return matchesSearch && matchesPlatform && matchesName;
   });
 
-  const getPlatformColor = (platform: string) => {
-    switch (platform.toLowerCase()) {
-      case "twitter":
-        return "bg-blue-500";
-      case "instagram":
-        return "bg-pink-500";
-      case "facebook":
-        return "bg-blue-600";
-      default:
-        return "bg-gray-500";
+  const getPlatformConfig = (platform: string) => {
+    const p = platform.toLowerCase();
+    if (p.includes("twitter")) {
+      return {
+        icon: Twitter,
+        color: "text-sky-500",
+        bg: "bg-sky-500/10",
+        border: "border-sky-500/20",
+      };
     }
+    if (p.includes("instagram")) {
+      return {
+        icon: Instagram,
+        color: "text-pink-600",
+        bg: "bg-pink-600/10",
+        border: "border-pink-600/20",
+      };
+    }
+    if (p.includes("facebook")) {
+      return {
+        icon: Facebook,
+        color: "text-blue-600",
+        bg: "bg-blue-600/10",
+        border: "border-blue-600/20",
+      };
+    }
+    if (p.includes("linkedin")) {
+      return {
+        icon: Linkedin,
+        color: "text-blue-700",
+        bg: "bg-blue-700/10",
+        border: "border-blue-700/20",
+      };
+    }
+    if (p.includes("youtube")) {
+      return {
+        icon: Youtube,
+        color: "text-red-600",
+        bg: "bg-red-600/10",
+        border: "border-red-600/20",
+      };
+    }
+    if (p.includes("tiktok")) {
+      return {
+        icon: Video,
+        color: "text-black dark:text-white",
+        bg: "bg-black/5 dark:bg-white/10",
+        border: "border-black/10 dark:border-white/20",
+      };
+    }
+    return {
+      icon: User,
+      color: "text-primary",
+      bg: "bg-primary/10",
+      border: "border-primary/20",
+    };
   };
 
   const getSentimentColor = (sentiment: string) => {
@@ -865,21 +916,145 @@ export function ContentTab({ profile }: ContentTabProps) {
   };
 
   // Instagram post card component
-  const InstagramPostCard = ({ post }: { post: any }) => (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Card className="hover:shadow-md transition-shadow overflow-hidden cursor-pointer">
-          <CardContent className="p-0">
-            {/* Header */}
-            <div className="p-4 pb-3">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center space-x-2">
-                  <div
-                    className={`w-2 h-2 rounded-full ${getPlatformColor(
-                      post.platform
-                    )}`}
+  const InstagramPostCard = ({ post }: { post: any }) => {
+    const platformConfig = getPlatformConfig(post.platform);
+    const PlatformIcon = platformConfig.icon;
+
+    return (
+      <Dialog>
+        <DialogTrigger asChild>
+          <Card className="hover:shadow-md transition-shadow overflow-hidden cursor-pointer">
+            <CardContent className="p-0">
+              {/* Header */}
+              <div className="p-4 pb-3">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${platformConfig.bg} ${platformConfig.color} ${platformConfig.border}`}
+                    >
+                      <PlatformIcon className="h-3 w-3" />
+                      {post.platform}
+                    </span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ExternalLink className="h-3 w-3" />
+                  </Button>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage
+                      src={post.authorAvatar || "/placeholder.svg"}
+                      alt={post.authorName}
+                    />
+                    <AvatarFallback>
+                      {post.authorName.slice(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium">{post.authorName}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {post.author}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Image */}
+              {post.image && (
+                <div className="relative aspect-square">
+                  <Image
+                    src={post.image || "/placeholder.svg"}
+                    alt="Post image"
+                    fill
+                    className="object-cover"
                   />
-                  <Badge variant="outline">{post.platform}</Badge>
+                </div>
+              )}
+
+              {/* Content */}
+              <div className="p-4 space-y-3">
+                {/* Engagement Stats */}
+                <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-1">
+                      <Heart className="h-4 w-4" />
+                      <span>{post.likes.toLocaleString()}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <MessageCircle className="h-4 w-4" />
+                      <span>{post.comments}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Share className="h-4 w-4" />
+                      <span>{post.shares}</span>
+                    </div>
+                  </div>
+                  <div
+                    className={`font-medium text-xs ${getSentimentColor(
+                      post.sentiment
+                    )}`}
+                  >
+                    {post.sentiment}
+                  </div>
+                </div>
+
+                {/* Caption */}
+                <div>
+                  <p className="text-sm">
+                    <span className="font-medium">{post.authorName}</span>{" "}
+                    <span>{post.content}</span>
+                  </p>
+                </div>
+
+                {/* Timestamp */}
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="flex items-center">
+                    <Calendar className="mr-1 h-3 w-3" />
+                    {post.timestamp}
+                  </div>
+                  <div className="flex items-center space-x-1">
+                    <BarChart3 className="h-3 w-3" />
+                    <span>View Analytics</span>
+                  </div>
+                </div>
+
+                {/* Case Badge */}
+                <div className="pt-2 border-t">
+                  <Badge variant="secondary" className="text-xs">
+                    {post.case}
+                  </Badge>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </DialogTrigger>
+        <AnalyticsModal post={post} />
+      </Dialog>
+    );
+  };
+
+  // Regular post card component
+  const RegularPostCard = ({ post }: { post: any }) => {
+    const platformConfig = getPlatformConfig(post.platform);
+    const PlatformIcon = platformConfig.icon;
+
+    return (
+      <Dialog>
+        <DialogTrigger asChild>
+          <Card className="hover:shadow-md transition-shadow cursor-pointer">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium border ${platformConfig.bg} ${platformConfig.color} ${platformConfig.border}`}
+                  >
+                    <PlatformIcon className="h-3 w-3" />
+                    {post.platform}
+                  </span>
                 </div>
                 <Button
                   variant="ghost"
@@ -899,181 +1074,64 @@ export function ContentTab({ profile }: ContentTabProps) {
                     {post.authorName.slice(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <div className="flex-1">
+                <div>
                   <p className="text-sm font-medium">{post.authorName}</p>
                   <p className="text-xs text-muted-foreground">{post.author}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Image */}
-            {post.image && (
-              <div className="relative aspect-square">
-                <Image
-                  src={post.image || "/placeholder.svg"}
-                  alt="Post image"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            )}
-
-            {/* Content */}
-            <div className="p-4 space-y-3">
-              {/* Engagement Stats */}
-              <div className="flex items-center justify-between text-sm">
-                <div className="flex items-center space-x-4">
-                  <div className="flex items-center space-x-1">
-                    <Heart className="h-4 w-4" />
-                    <span>{post.likes.toLocaleString()}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <MessageCircle className="h-4 w-4" />
-                    <span>{post.comments}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Share className="h-4 w-4" />
-                    <span>{post.shares}</span>
+                  <div className="flex items-center text-xs text-muted-foreground">
+                    <Calendar className="mr-1 h-3 w-3" />
+                    {post.timestamp}
                   </div>
                 </div>
-                <div
-                  className={`font-medium text-xs ${getSentimentColor(
-                    post.sentiment
-                  )}`}
-                >
-                  {post.sentiment}
-                </div>
               </div>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm">{post.content}</p>
 
-              {/* Caption */}
-              <div>
-                <p className="text-sm">
-                  <span className="font-medium">{post.authorName}</span>{" "}
-                  <span>{post.content}</span>
-                </p>
-              </div>
-
-              {/* Timestamp */}
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <div className="flex items-center">
-                  <Calendar className="mr-1 h-3 w-3" />
-                  {post.timestamp}
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center">
+                    <Heart className="mr-1 h-3 w-3" />
+                    {post.likes}
+                  </div>
+                  <div className="flex items-center">
+                    <MessageCircle className="mr-1 h-3 w-3" />
+                    {post.comments}
+                  </div>
+                  <div className="flex items-center">
+                    <Share className="mr-1 h-3 w-3" />
+                    {post.shares}
+                  </div>
                 </div>
-                <div className="flex items-center space-x-1">
-                  <BarChart3 className="h-3 w-3" />
-                  <span>View Analytics</span>
+                <div className="flex items-center space-x-2">
+                  <div
+                    className={`font-medium ${getSentimentColor(
+                      post.sentiment
+                    )}`}
+                  >
+                    {post.sentiment}
+                  </div>
+                  <div className="flex items-center space-x-1">
+                    <BarChart3 className="h-3 w-3" />
+                    <span>Analytics</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Case Badge */}
               <div className="pt-2 border-t">
                 <Badge variant="secondary" className="text-xs">
                   {post.case}
                 </Badge>
               </div>
-            </div>
-          </CardContent>
-        </Card>
-      </DialogTrigger>
-      <AnalyticsModal post={post} />
-    </Dialog>
-  );
-
-  // Regular post card component
-  const RegularPostCard = ({ post }: { post: any }) => (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Card className="hover:shadow-md transition-shadow cursor-pointer">
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <div
-                  className={`w-2 h-2 rounded-full ${getPlatformColor(
-                    post.platform
-                  )}`}
-                />
-                <Badge variant="outline">{post.platform}</Badge>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLink className="h-3 w-3" />
-              </Button>
-            </div>
-            <div className="flex items-center space-x-3">
-              <Avatar className="h-8 w-8">
-                <AvatarImage
-                  src={post.authorAvatar || "/placeholder.svg"}
-                  alt={post.authorName}
-                />
-                <AvatarFallback>
-                  {post.authorName.slice(0, 2).toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="text-sm font-medium">{post.authorName}</p>
-                <p className="text-xs text-muted-foreground">{post.author}</p>
-                <div className="flex items-center text-xs text-muted-foreground">
-                  <Calendar className="mr-1 h-3 w-3" />
-                  {post.timestamp}
-                </div>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-sm">{post.content}</p>
-
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center">
-                  <Heart className="mr-1 h-3 w-3" />
-                  {post.likes}
-                </div>
-                <div className="flex items-center">
-                  <MessageCircle className="mr-1 h-3 w-3" />
-                  {post.comments}
-                </div>
-                <div className="flex items-center">
-                  <Share className="mr-1 h-3 w-3" />
-                  {post.shares}
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div
-                  className={`font-medium ${getSentimentColor(post.sentiment)}`}
-                >
-                  {post.sentiment}
-                </div>
-                <div className="flex items-center space-x-1">
-                  <BarChart3 className="h-3 w-3" />
-                  <span>Analytics</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2 border-t">
-              <Badge variant="secondary" className="text-xs">
-                {post.case}
-              </Badge>
-            </div>
-          </CardContent>
-        </Card>
-      </DialogTrigger>
-      <AnalyticsModal post={post} />
-    </Dialog>
-  );
+            </CardContent>
+          </Card>
+        </DialogTrigger>
+        <AnalyticsModal post={post} />
+      </Dialog>
+    );
+  };
 
   return (
     <div className="p-6 space-y-6">
-      <div>
-        <h2 className="text-3xl font-bold tracking-tight">Content</h2>
-        <p className="text-muted-foreground">
-          Collected posts and media from social platforms
-        </p>
-      </div>
-
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="flex items-center space-x-2 flex-1">

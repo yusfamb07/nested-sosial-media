@@ -4,7 +4,6 @@ import type React from "react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "./sidebar";
-import { AnalystSidebar } from "./analyst-sidebar";
 import { useAuth } from "@/contexts/auth-context";
 import { Header } from "./header";
 import { ProfileContentPanel } from "./profile-content-panel";
@@ -54,16 +53,12 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="flex h-screen bg-background">
-      {user.role === "admin" ? (
-        <Sidebar
-          collapsed={sidebarCollapsed}
-          onToggle={toggleSidebar}
-          onProfileSelect={setSelectedProfile}
-          selectedProfile={selectedProfile}
-        />
-      ) : (
-        <AnalystSidebar collapsed={sidebarCollapsed} onToggle={toggleSidebar} />
-      )}
+      <Sidebar
+        collapsed={sidebarCollapsed}
+        onToggle={toggleSidebar}
+        onProfileSelect={setSelectedProfile}
+        selectedProfile={selectedProfile}
+      />
 
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header onToggleSidebar={toggleSidebar} />

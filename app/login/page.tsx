@@ -42,14 +42,9 @@ export default function LoginPage() {
   };
 
   // Demo credentials helper
-  const fillDemoCredentials = (role: "admin" | "analyst") => {
-    if (role === "admin") {
-      setEmail("admin@company.com");
-      setPassword("password");
-    } else {
-      setEmail("analyst@company.com");
-      setPassword("password");
-    }
+  const fillDemoCredentials = () => {
+    setEmail("admin@company.com");
+    setPassword("password");
   };
 
   return (
@@ -90,26 +85,15 @@ export default function LoginPage() {
               <p className="text-sm text-muted-foreground mb-3">
                 Demo Credentials:
               </p>
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => fillDemoCredentials("admin")}
-                  className="border-input text-muted-foreground bg-transparent"
-                >
-                  Admin Login
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => fillDemoCredentials("analyst")}
-                  className="border-input text-muted-foreground bg-transparent"
-                >
-                  Analyst Login
-                </Button>
-              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={fillDemoCredentials}
+                className="border-input text-muted-foreground bg-transparent w-full"
+              >
+                Admin Login
+              </Button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">

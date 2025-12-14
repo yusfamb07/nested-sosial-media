@@ -47,8 +47,6 @@ export function Header({ onToggleSidebar }: HeaderProps) {
     switch (role) {
       case "admin":
         return "bg-blue-600 text-white";
-      case "analyst":
-        return "bg-green-600 text-white";
       default:
         return "bg-gray-600 text-white";
     }

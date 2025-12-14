@@ -119,17 +119,19 @@ export function Sidebar({
     <div className="w-80 bg-slate-800 border-r border-slate-700 flex flex-col">
       <div className="p-4 border-b border-slate-700">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-white">Case Management</h2>
+          <h2 className="text-lg font-semibold text-white">Categories</h2>
           <Dialog>
             <DialogTrigger asChild>
               <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
                 <Plus className="h-4 w-4 mr-1" />
-                New Case
+                New Categories
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-slate-800 border-slate-700">
               <DialogHeader>
-                <DialogTitle className="text-white">Add New Case</DialogTitle>
+                <DialogTitle className="text-white">
+                  Add New Categories
+                </DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>

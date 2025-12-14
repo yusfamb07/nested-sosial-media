@@ -7,7 +7,7 @@ interface User {
   id: string;
   name: string;
   email: string;
-  role: "admin" | "analyst";
+  role: "admin";
   avatar?: string;
 }
 
@@ -27,12 +27,6 @@ const mockUsers: User[] = [
     name: "Admin User",
     email: "admin@company.com",
     role: "admin",
-  },
-  {
-    id: "2",
-    name: "Jane Analyst",
-    email: "analyst@company.com",
-    role: "analyst",
   },
 ];
 
